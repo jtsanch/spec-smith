@@ -1,0 +1,217 @@
+{
+  "entities": [
+    {
+      "name": "User",
+      "fields": [
+        "id",
+        "name",
+        "email",
+        "passwordHash",
+        "role",
+        "phoneNumber",
+        "notificationPreferences",
+        "createdAt",
+        "updatedAt",
+        "lastLoginAt",
+        "isActive",
+        "passwordSalt",
+        "passwordResetToken",
+        "passwordResetExpiry"
+      ]
+    },
+    {
+      "name": "Medication",
+      "fields": [
+        "id",
+        "userId",
+        "name",
+        "dosage",
+        "form",
+        "instructions",
+        "createdAt",
+        "updatedAt",
+        "isActive"
+      ]
+    },
+    {
+      "name": "MedicationSchedule",
+      "fields": [
+        "id",
+        "medicationId",
+        "startDate",
+        "endDate",
+        "recurrencePattern",
+        "recurrencePatternType",
+        "timeOfDay",
+        "timezone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "name": "Dose",
+      "fields": [
+        "id",
+        "medicationScheduleId",
+        "scheduledTime",
+        "status",
+        "takenAt",
+        "missedReason",
+        "createdAt",
+        "updatedAt",
+        "version"
+      ]
+    },
+    {
+      "name": "Notification",
+      "fields": [
+        "id",
+        "userId",
+        "doseId",
+        "type",
+        "status",
+        "sentAt",
+        "deliveredAt",
+        "readAt",
+        "retryCount",
+        "lastRetryAt",
+        "createdAt"
+      ]
+    },
+    {
+      "name": "AuditLog",
+      "fields": [
+        "id",
+        "entityType",
+        "entityId",
+        "action",
+        "performedByUserId",
+        "timestamp",
+        "details"
+      ]
+    },
+    {
+      "name": "UserAccess",
+      "fields": [
+        "id",
+        "userId",
+        "patientId",
+        "accessLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "description": "Register a new user with secure password handling and validation."
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "description": "Authenticate user and issue access token."
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "description": "Invalidate user session/token."
+    },
+    {
+      "method": "POST",
+      "path": "/auth/password-reset-request",
+      "description": "Request password reset token."
+    },
+    {
+      "method": "POST",
+      "path": "/auth/password-reset",
+      "description": "Reset password using token with validation."
+    },
+    {
+      "method": "GET",
+      "path": "/users/{userId}",
+      "description": "Retrieve user profile details with RBAC enforcement."
+    },
+    {
+      "method": "PUT",
+      "path": "/users/{userId}",
+      "description": "Update user profile information and notification preferences with validation and RBAC."
+    },
+    {
+      "method": "POST",
+      "path": "/medications",
+      "description": "Add a new medication for a user with validation and RBAC."
+    },
+    {
+      "method": "GET",
+      "path": "/users/{userId}/medications",
+      "description": "List all active medications for a user with RBAC."
+    },
+    {
+      "method": "PUT",
+      "path": "/medications/{medicationId}",
+      "description": "Update medication details with audit logging and RBAC."
+    },
+    {
+      "method": "DELETE",
+      "path": "/medications/{medicationId}",
+      "description": "Soft delete a medication with audit logging and RBAC."
+    },
+    {
+      "method": "POST",
+      "path": "/medications/{medicationId}/schedules",
+      "description": "Create a recurring medication schedule using standardized recurrence patterns with validation and RBAC."
+    },
+    {
+      "method": "GET",
+      "path": "/medications/{medicationId}/schedules",
+      "description": "Retrieve medication schedules with timezone awareness and RBAC."
+    },
+    {
+      "method": "PUT",
+      "path": "/schedules/{scheduleId}",
+      "description": "Update a medication schedule with concurrency control, validation, and RBAC."
+    },
+    {
+      "method": "DELETE",
+      "path": "/schedules/{scheduleId}",
+      "description": "Delete a medication schedule with audit logging and RBAC."
+    },
+    {
+      "method": "GET",
+      "path": "/users/{userId}/doses",
+      "description": "Retrieve doses for a user with status filters, timezone handling, and RBAC."
+    },
+    {
+      "method": "PUT",
+      "path": "/doses/{doseId}/status",
+      "description": "Update dose status with validation, concurrency control (optimistic locking), audit logging, and RBAC."
+    },
+    {
+      "method": "PUT",
+      "path": "/users/{userId}/doses/bulk-status",
+      "description": "Bulk update dose statuses with validation, concurrency control, and RBAC."
+    },
+    {
+      "method": "GET",
+      "path": "/users/{userId}/notifications",
+      "description": "Retrieve notifications and reminders for a user with RBAC."
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/{notificationId}/acknowledge",
+      "description": "Mark a notification as read/acknowledged with audit logging."
+    },
+    {
+      "method": "POST",
+      "path": "/users/{userId}/access",
+      "description": "Grant caregiver or healthcare provider access to patient data with defined access levels."
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/{userId}/access/{accessId}",
+      "description": "Revoke caregiver or healthcare provider access."
+    }
+  ]
+}

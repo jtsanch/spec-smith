@@ -1,0 +1,149 @@
+{
+  "entities": [
+    {
+      "name": "User",
+      "fields": [
+        "id",
+        "name",
+        "email",
+        "passwordHash",
+        "role",
+        "phoneNumber",
+        "notificationPreferences",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "name": "Medication",
+      "fields": [
+        "id",
+        "userId",
+        "name",
+        "dosage",
+        "form",
+        "instructions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "name": "MedicationSchedule",
+      "fields": [
+        "id",
+        "medicationId",
+        "startDate",
+        "endDate",
+        "recurrencePattern",
+        "timeOfDay",
+        "timezone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "name": "Dose",
+      "fields": [
+        "id",
+        "medicationScheduleId",
+        "scheduledTime",
+        "status",
+        "takenAt",
+        "missedReason",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "name": "Notification",
+      "fields": [
+        "id",
+        "userId",
+        "doseId",
+        "type",
+        "status",
+        "sentAt",
+        "deliveredAt",
+        "readAt",
+        "createdAt"
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/users",
+      "description": "Create a new user (patient, caregiver, or healthcare provider)."
+    },
+    {
+      "method": "GET",
+      "path": "/users/{userId}",
+      "description": "Retrieve user profile details."
+    },
+    {
+      "method": "PUT",
+      "path": "/users/{userId}",
+      "description": "Update user profile information and notification preferences."
+    },
+    {
+      "method": "POST",
+      "path": "/medications",
+      "description": "Add a new medication for a user."
+    },
+    {
+      "method": "GET",
+      "path": "/users/{userId}/medications",
+      "description": "List all medications for a user."
+    },
+    {
+      "method": "PUT",
+      "path": "/medications/{medicationId}",
+      "description": "Update medication details."
+    },
+    {
+      "method": "DELETE",
+      "path": "/medications/{medicationId}",
+      "description": "Delete a medication."
+    },
+    {
+      "method": "POST",
+      "path": "/medications/{medicationId}/schedules",
+      "description": "Create a recurring medication schedule."
+    },
+    {
+      "method": "GET",
+      "path": "/medications/{medicationId}/schedules",
+      "description": "Retrieve medication schedules."
+    },
+    {
+      "method": "PUT",
+      "path": "/schedules/{scheduleId}",
+      "description": "Update a medication schedule."
+    },
+    {
+      "method": "DELETE",
+      "path": "/schedules/{scheduleId}",
+      "description": "Delete a medication schedule."
+    },
+    {
+      "method": "GET",
+      "path": "/users/{userId}/doses",
+      "description": "Retrieve doses for a user with status filters (taken, missed, upcoming)."
+    },
+    {
+      "method": "PUT",
+      "path": "/doses/{doseId}/status",
+      "description": "Update dose status (taken, missed) and optionally provide missed reason."
+    },
+    {
+      "method": "GET",
+      "path": "/users/{userId}/notifications",
+      "description": "Retrieve notifications and reminders for a user."
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/{notificationId}/acknowledge",
+      "description": "Mark a notification as read/acknowledged."
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "apiTests": [
+    {
+      "name": "Register new user",
+      "endpoint": "/auth/register",
+      "method": "POST",
+      "expectedStatus": 201,
+      "description": "Create a new user account with valid details."
+    },
+    {
+      "name": "Login user",
+      "endpoint": "/auth/login",
+      "method": "POST",
+      "expectedStatus": 200,
+      "description": "Authenticate user with valid credentials."
+    },
+    {
+      "name": "Logout user",
+      "endpoint": "/auth/logout",
+      "method": "POST",
+      "expectedStatus": 200,
+      "description": "Logout authenticated user."
+    },
+    {
+      "name": "Request password reset",
+      "endpoint": "/auth/password-reset-request",
+      "method": "POST",
+      "expectedStatus": 200,
+      "description": "Request password reset email for registered user."
+    },
+    {
+      "name": "Reset password",
+      "endpoint": "/auth/password-reset",
+      "method": "POST",
+      "expectedStatus": 200,
+      "description": "Reset password using valid reset token."
+    },
+    {
+      "name": "Create new user profile",
+      "endpoint": "/users",
+      "method": "POST",
+      "expectedStatus": 201,
+      "description": "Create a new user profile with all required fields."
+    },
+    {
+      "name": "Retrieve user profile",
+      "endpoint": "/users/{userId}",
+      "method": "GET",
+      "expectedStatus": 200,
+      "description": "Fetch user profile details by user ID."
+    },
+    {
+      "name": "Update user profile",
+      "endpoint": "/users/{userId}",
+      "method": "PUT",
+      "expectedStatus": 200,
+      "description": "Update user profile information and notification preferences."
+    },
+    {
+      "name": "Add medication for user",
+      "endpoint": "/medications",
+      "method": "POST",
+      "expectedStatus": 201,
+      "description": "Add a new medication linked to a user."
+    },
+    {
+      "name": "List user medications",
+      "endpoint": "/users/{userId}/medications",
+      "method": "GET",
+      "expectedStatus": 200,
+      "description": "Retrieve all medications for a specific user."
+    },
+    {
+      "name": "Update medication details",
+      "endpoint": "/medications/{medicationId}",
+      "method": "PUT",
+      "expectedStatus": 200,
+      "description": "Update details of an existing medication."
+    },
+    {
+      "name": "Delete medication",
+      "endpoint": "/medications/{medicationId}",
+      "method": "DELETE",
+      "expectedStatus": 204,
+      "description": "Delete a medication by its ID."
+    },
+    {
+      "name": "Create medication schedule",
+      "endpoint": "/medications/{medicationId}/schedules",
+      "method": "POST",
+      "expectedStatus": 201,
+      "description": "Create a recurring medication schedule for a medication."
+    },
+    {
+      "name": "Retrieve medication schedules",
+      "endpoint": "/medications/{medicationId}/schedules",
+      "method": "GET",
+      "expectedStatus": 200,
+      "description": "Get all schedules for a medication."
+    },
+    {
+      "name": "Update medication schedule",
+      "endpoint": "/schedules/{scheduleId}",
+      "method": "PUT",
+      "expectedStatus": 200,
+      "description": "Update details of a medication schedule."
+    },
+    {
+      "name": "Delete medication schedule",
+      "endpoint": "/schedules/{scheduleId}",
+      "method": "DELETE",
+      "expectedStatus": 204,
+      "description": "Delete a medication schedule by ID."
+    },
+    {
+      "name": "Retrieve user doses with filters",
+      "endpoint": "/users/{userId}/doses",
+      "method": "GET",
+      "expectedStatus": 200,
+      "description": "Retrieve doses for a user filtered by status (taken, missed, upcoming)."
+    },
+    {
+      "name": "Update dose status",
+      "endpoint": "/doses/{doseId}/status",
+      "method": "PUT",
+      "expectedStatus": 200,
+      "description": "Update the status of a dose and optionally provide missed reason."
+    },
+    {
+      "name": "Bulk update doses status",
+      "endpoint": "/users/{userId}/doses/bulk-status",
+      "method": "PUT",
+      "expectedStatus": 200,
+      "description": "Bulk update statuses of multiple doses for a user."
+    },
+    {
+      "name": "Retrieve user notifications",
+      "endpoint": "/users/{userId}/notifications",
+      "method": "GET",
+      "expectedStatus": 200,
+      "description": "Retrieve all notifications and reminders for a user."
+    },
+    {
+      "name": "Acknowledge notification",
+      "endpoint": "/notifications/{notificationId}/acknowledge",
+      "method": "POST",
+      "expectedStatus": 200,
+      "description": "Mark a notification as read or acknowledged."
+    },
+    {
+      "name": "Retrieve user access list",
+      "endpoint": "/users/{userId}/access",
+      "method": "GET",
+      "expectedStatus": 200,
+      "description": "Retrieve access permissions for a user."
+    },
+    {
+      "name": "Revoke user access",
+      "endpoint": "/users/{userId}/access/{accessId}",
+      "method": "DELETE",
+      "expectedStatus": 204,
+      "description": "Revoke specific access permission for a user."
+    }
+  ],
+  "edgeCases": [
+    "Creating a user with minimal required fields and verifying defaults for optional fields.",
+    "Creating medication schedules with recurrence patterns that span daylight saving time changes.",
+    "Updating dose status to 'missed' with and without providing a missed reason.",
+    "Retrieving doses with no doses present for a user (empty response).",
+    "Bulk updating doses status where some dose IDs do not belong to the user.",
+    "Deleting a medication that has active schedules and verifying cascading effects or error handling.",
+    "Creating notifications for doses scheduled in different timezones and verifying correct sentAt timestamps.",
+    "Updating user notification preferences to disable all notifications and verifying no notifications are sent.",
+    "Handling concurrent updates to the same medication schedule and verifying data consistency.",
+    "Retrieving notifications with pagination or large data sets to test performance and response structure."
+  ],
+  "negativeCases": [
+    "Attempting to create a user with missing required fields (e.g., email or password).",
+    "Logging in with incorrect credentials and verifying error response.",
+    "Accessing user data without authentication or with invalid token.",
+    "Updating a medication with invalid medicationId or non-existent resource.",
+    "Deleting a schedule that does not exist and verifying 404 response.",
+    "Creating a medication schedule with invalid recurrence pattern or invalid date ranges (startDate after endDate).",
+    "Updating dose status with invalid status values or missing required fields.",
+    "Retrieving doses for a user with invalid userId format.",
+    "Acknowledging a notification that is already acknowledged or does not exist.",
+    "Attempting to access or modify another user's data without proper authorization.",
+    "Submitting malformed JSON payloads to any POST or PUT endpoints.",
+    "Bulk updating doses with an empty list or invalid dose IDs.",
+    "Creating medications with invalid dosage formats or missing mandatory fields.",
+    "Updating user profile with invalid email format or unsupported role values.",
+    "Deleting a medication that is linked to active doses or notifications without proper handling."
+  ]
+}
